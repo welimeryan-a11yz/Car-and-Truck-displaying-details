@@ -1,0 +1,84 @@
+//BCS-03-0024/2026
+//Ryan Welime
+
+#include<iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+class Vehicle{
+    private:
+    int registrationNumber ;
+    string brand;
+    int year;
+    //constructor
+
+    public:
+    Vehicle ( int reg,string b, int yr):
+    registrationNumber(reg),brand (b),year(yr) {}
+
+    //using virtual
+    virtual void displayInfo() {
+        cout <<"Vehicle Details"<<endl;
+        
+    }
+    //getters
+    int getregistrationNumber(){
+        return registrationNumber;
+    }
+    string getbrand(){
+        return brand;
+        
+    }
+    int getyear(){
+        return year;
+    }
+};
+
+//stores the number of doors 
+
+class Car : public Vehicle {
+    public :
+    int numberofDoors;
+    
+    Car(int reg,string b,int yr,int n):
+    Vehicle(reg,b,yr){ 
+        numberofDoors= n;
+    }
+    //for displaying the details of the car
+    void displayInfo () override {
+        cout <<"registration number"<<getregistrationNumber()<<endl;
+        cout <<"brand"<<getbrand()<<endl;
+        cout <<"year"<<getyear()<<endl;
+        cout<<"number of doors: "<<numberofDoors<<endl;
+    }
+    
+    };
+    // stores the capacity of the truck
+    class Truck: public Vehicle {
+        public:
+        double loadCapacity;
+        Truck (int reg,string b,int yr,double Capacity):
+        Vehicle(reg,b,yr),loadCapacity(Capacity){}
+        void displayInfo() override {
+            cout <<"load capacity "<<loadCapacity<<"Tones"<<endl;
+        }
+    };
+    int main (){
+//we create an object of car and truck
+        Car MyCar(1234,"toyota",2003,4);
+        Truck  MyTruck(4567,"tata",2013,10);
+        MyCar.displayInfo();
+
+       //puts the car and truck together as vehicle so they can be displayed
+
+        vector<Vehicle*>fleet;
+        fleet.push_back(&MyCar);
+        fleet.push_back(&MyTruck);
+        
+        cout<<"fleet "<<endl;
+        for ( const auto& Vehicle:fleet){
+            Vehicle->displayInfo();
+        }
+        return 0;
+    }
